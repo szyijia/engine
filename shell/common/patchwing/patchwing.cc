@@ -1,5 +1,5 @@
 
-#include "flutter/shell/common/shorebird/shorebird.h"
+#include "flutter/shell/common/patchwing/patchwing.h"
 
 #include <cstddef>
 #include <memory>
@@ -18,13 +18,13 @@
 #include "flutter/runtime/dart_snapshot.h"
 #include "flutter/runtime/dart_vm.h"
 #include "flutter/shell/common/shell.h"
-#include "flutter/shell/common/shorebird/snapshots_data_handle.h"
+#include "flutter/shell/common/patchwing/snapshots_data_handle.h"
 #include "flutter/shell/common/switches.h"
 #include "fml/logging.h"
 #include "shell/platform/embedder/embedder.h"
 #include "third_party/dart/runtime/include/dart_tools_api.h"
 
-#include "third_party/updater/library/include/updater.h"
+#include "third_party/updater/library/include/updater_engine.h"
 
 // Namespaced to avoid Google style warnings.
 namespace flutter {
@@ -57,7 +57,7 @@ void SetBaseSnapshot(Settings& settings) {
   // the mappings alive.
   vm_snapshot = DartSnapshot::VMSnapshotFromSettings(settings);
   isolate_snapshot = DartSnapshot::IsolateSnapshotFromSettings(settings);
-  Shorebird_SetBaseSnapshots(isolate_snapshot->GetDataMapping(),
+  Patchwing_SetBaseSnapshots(isolate_snapshot->GetDataMapping(),
                              isolate_snapshot->GetInstructionsMapping(),
                              vm_snapshot->GetDataMapping(),
                              vm_snapshot->GetInstructionsMapping());
@@ -84,7 +84,7 @@ FileCallbacks ShorebirdFileCallbacks() {
 bool ConfigureShorebird(const ShorebirdConfigArgs& args,
                         std::string& patch_path) {
   patch_path = args.release_app_library_path;
-  auto shorebird_updater_dir_name = "shorebird_updater";
+  auto shorebird_updater_dir_name = "patchwing_updater";
 
   auto code_cache_dir = fml::paths::JoinPaths(
       {std::move(args.code_cache_path), shorebird_updater_dir_name});
@@ -120,20 +120,16 @@ bool ConfigureShorebird(const ShorebirdConfigArgs& args,
                                  args.shorebird_yaml.c_str());
   }
 
-  // We've decided not to support synchronous updates on launch for now.
-  // It's a terrible user experience (having the app hang on launch) and
-  // instead we will provide examples of how to build a custom update UI
-  // within Dart, including updating as part of login, etc.
-  // https://github.com/shorebirdtech/shorebird/issues/950
+  // Avoid synchronous updates on launch to prevent hanging startup.
 
   FML_LOG(INFO) << "Checking for active patch";
   char* c_active_path = shorebird_next_boot_patch_path();
   if (c_active_path != NULL) {
     patch_path = c_active_path;
     shorebird_free_string(c_active_path);
-    FML_LOG(INFO) << "Shorebird updater: patch path: " << patch_path;
+    FML_LOG(INFO) << "Patchwing updater: patch path: " << patch_path;
   } else {
-    FML_LOG(INFO) << "Shorebird updater: no active patch.";
+    FML_LOG(INFO) << "Patchwing updater: no active patch.";
   }
 
   // We are careful only to report a launch start in the case where it's the
@@ -156,11 +152,11 @@ bool ConfigureShorebird(const ShorebirdConfigArgs& args,
   shorebird_report_launch_start();
 
   if (shorebird_should_auto_update()) {
-    FML_LOG(INFO) << "Starting Shorebird update";
+    FML_LOG(INFO) << "Starting Patchwing update";
     shorebird_start_update_thread();
   } else {
     FML_LOG(INFO)
-        << "Shorebird auto_update disabled, not checking for updates.";
+        << "Patchwing auto_update disabled, not checking for updates.";
   }
 
   return true;
@@ -179,7 +175,7 @@ void ConfigureShorebird(std::string code_cache_path,
   FML_CHECK(DartSnapshot::VMSnapshotFromSettings(settings))
       << "XCode Scheme must be set to Release to use Shorebird";
 
-  auto shorebird_updater_dir_name = "shorebird_updater";
+  auto shorebird_updater_dir_name = "patchwing_updater";
 
   auto code_cache_dir = fml::paths::JoinPaths(
       {std::move(code_cache_path), shorebird_updater_dir_name});
@@ -216,11 +212,7 @@ void ConfigureShorebird(std::string code_cache_path,
                                  shorebird_yaml.c_str());
   }
 
-  // We've decided not to support synchronous updates on launch for now.
-  // It's a terrible user experience (having the app hang on launch) and
-  // instead we will provide examples of how to build a custom update UI
-  // within Dart, including updating as part of login, etc.
-  // https://github.com/shorebirdtech/shorebird/issues/950
+  // Avoid synchronous updates on launch to prevent hanging startup.
 
   // We only set the base snapshot on iOS for now.
 #if SHOREBIRD_USE_INTERPRETER
@@ -231,7 +223,7 @@ void ConfigureShorebird(std::string code_cache_path,
   if (c_active_path != NULL) {
     std::string active_path = c_active_path;
     shorebird_free_string(c_active_path);
-    FML_LOG(INFO) << "Shorebird updater: active path: " << active_path;
+    FML_LOG(INFO) << "Patchwing updater: active path: " << active_path;
 
 #if SHOREBIRD_USE_INTERPRETER
     // On iOS we add the patch to the front of the list instead of clearing
@@ -267,11 +259,11 @@ void ConfigureShorebird(std::string code_cache_path,
   shorebird_report_launch_start();
 
   if (shorebird_should_auto_update()) {
-    FML_LOG(INFO) << "Starting Shorebird update";
+    FML_LOG(INFO) << "Starting Patchwing update";
     shorebird_start_update_thread();
   } else {
     FML_LOG(INFO)
-        << "Shorebird auto_update disabled, not checking for updates.";
+        << "Patchwing auto_update disabled, not checking for updates.";
   }
 }
 

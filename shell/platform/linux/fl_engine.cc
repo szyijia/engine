@@ -16,7 +16,7 @@
 #include "flutter/common/constants.h"
 #include "flutter/fml/logging.h"
 #include "flutter/fml/paths.h"
-#include "flutter/shell/common/shorebird/shorebird.h"
+#include "flutter/shell/common/patchwing/patchwing.h"
 #include "flutter/shell/platform/common/engine_switches.h"
 #include "flutter/shell/platform/embedder/embedder.h"
 #include "flutter/shell/platform/linux/fl_binary_messenger_private.h"
@@ -516,15 +516,15 @@ FlRenderer* fl_engine_get_renderer(FlEngine* self) {
 
 gboolean fl_set_up_shorebird(const char* assets_path, std::string& patch_path) {
   auto shorebird_yaml_path =
-      fml::paths::JoinPaths({assets_path, "shorebird.yaml"});
+      fml::paths::JoinPaths({assets_path, "patchwing.yaml"});
   std::string shorebird_yaml_contents("");
   if (!filesystem::ReadFileToString(shorebird_yaml_path,
                                     &shorebird_yaml_contents)) {
-    FML_LOG(ERROR) << "Failed to read shorebird.yaml.";
+    FML_LOG(ERROR) << "Failed to read patchwing.yaml.";
     return false;
   }
 
-  // Read appid from shorebird.yaml
+  // Read appid from patchwing.yaml
   std::string appid = "";
   std::stringstream ss(shorebird_yaml_contents);
   std::string line;

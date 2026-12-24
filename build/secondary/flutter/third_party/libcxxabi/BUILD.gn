@@ -37,6 +37,14 @@ source_set("libcxxabi") {
   # CMakeLists on the "cxx_abiobjects" target.
   configs -= [ "//build/config/compiler:cxx_version_default" ]
   configs += [ "//build/config/compiler:cxx_version_20" ]
+  if (is_mac || is_ios) {
+    cflags_cc = [
+      "-include",
+      rebase_path(
+          "//flutter/build/secondary/flutter/third_party/libcxx/config/darwin_cmath_compat.h",
+          root_build_dir),
+    ]
+  }
 
   configs += [ "//flutter/third_party/libcxx:src_include" ]
 

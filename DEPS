@@ -15,10 +15,10 @@ vars = {
   'skia_git': 'https://skia.googlesource.com',
   'llvm_git': 'https://llvm.googlesource.com',
   'skia_revision': '6062afaa505bf7e6c727a20cafe4c7bee0f02df8',
-  "dart_sdk_revision": "ddb0f3b6c38b1774a3413c2c159b124be6bd1df7",
-  "dart_sdk_git": "git@github.com:shorebirdtech/dart-sdk.git",
-  "updater_git": "https://github.com/shorebirdtech/updater.git",
-  "updater_rev": "ab23721e35d2e740026def44e1469e17e3440c83",
+  "dart_sdk_revision": "fe3980f8e9422f21a4283f1af41c70821fb3e805",
+  "dart_sdk_git": "https://github.com/szyijia/patchwing-dart.git",
+  "updater_git": "https://github.com/szyijia/updater.git",
+  "updater_rev": "48657fdaf3fa0211ce6aab7015b7261d13fc69e5",
 
   # WARNING: DO NOT EDIT canvaskit_cipd_instance MANUALLY
   # See `lib/web_ui/README.md` for how to roll CanvasKit to a new version.
@@ -279,7 +279,7 @@ allowed_hosts = [
 ]
 
 deps = {
-  'src': 'https://github.com/shorebirdtech/buildroot.git' + '@' + '0871724ee87bb289e2c66ef9e3109e563c248650',
+  'src': 'https://github.com/flutter/buildroot.git' + '@' + '4c5c8abd2ab1ac7c2c029503c71450a87bf94307',
 
   'src/flutter/third_party/depot_tools':
   Var('chromium_git') + '/chromium/tools/depot_tools.git' + '@' + '580b4ff3f5cd0dcaa2eacda28cefe0f45320e8f7',
@@ -415,7 +415,7 @@ deps = {
    Var('dart_git') + '/intl.git@5d65e3808ce40e6282e40881492607df4e35669f',
 
   'src/flutter/third_party/dart/third_party/pkg/json_rpc_2':
-   Var('dart_git') + '/json_rpc_2.git@b4810dc7bee5828f240586c81f3f34853cacdbce',
+   'https://github.com/dart-lang/json_rpc_2.git@b4810dc7bee5828f240586c81f3f34853cacdbce',
 
   'src/flutter/third_party/dart/third_party/pkg/leak_tracker':
    Var('dart_git') + '/leak_tracker.git@f5620600a5ce1c44f65ddaa02001e200b096e14c',

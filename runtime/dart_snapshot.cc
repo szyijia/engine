@@ -78,15 +78,15 @@ static std::shared_ptr<const fml::Mapping> SearchMapping(
     static const uint8_t* isolate_instrs = nullptr;
     if (leaked_elf == nullptr) {
       const char* error = nullptr;
-      // vmcode files are elf files prefixed with a shorebird linker header.
+      // vmcode files are elf files prefixed with a Patchwing linker header.
       auto elf_mapping = GetFileMapping(patch_path, false /* executable */);
-      int elf_file_offset = Shorebird_ReadLinkHeader(elf_mapping->GetMapping(),
+      int elf_file_offset = Patchwing_ReadLinkHeader(elf_mapping->GetMapping(),
                                                      elf_mapping->GetSize());
 
       leaked_elf = Dart_LoadELF(patch_path.c_str(), elf_file_offset, &error,
                                 &ignored_vm_data, &ignored_vm_instrs,
                                 &isolate_data, &isolate_instrs,
-                                /* load as read-only, not rx */ false);
+                                dart::bin::kReadOnly);
       if (leaked_elf != nullptr) {
         FML_LOG(INFO) << "Loaded ELF";
       } else {

@@ -7,6 +7,7 @@ import("//flutter/build/bin_to_obj.gni")
 import("//flutter/common/config.gni")
 import("//flutter/impeller/tools/impeller.gni")
 import("//flutter/lib/ui/dart_ui.gni")
+import("$dart_src/runtime/runtime_args.gni")
 import("$dart_src/utils/compile_platform.gni")
 
 if (is_fuchsia) {
@@ -34,17 +35,17 @@ group("generate_snapshot_bins") {
   # For macOS target builds: needed for both target CPUs (arm64, x64).
   # For iOS, Android target builds: all AOT target CPUs are arm/arm64.
   if (host_os == "mac" && (target_os == "mac" || target_os == "ios")) {
-    deps += [
-      ":create_macos_analyze_snapshots",
-      ":create_macos_gen_snapshots",
-    ]
+    deps += [ ":create_macos_gen_snapshots" ]
+    if (build_analyze_snapshot) {
+      deps += [ ":create_macos_analyze_snapshots" ]
+    }
   } else if (host_os == "mac" &&
              (target_cpu == "arm" || target_cpu == "arm64")) {
     deps += [ ":create_arm_gen_snapshot" ]
   }
 
   # Build analyze_snapshot for 64-bit target CPUs.
-  if (target_cpu == "arm64") {
+  if (build_analyze_snapshot && target_cpu == "arm64") {
     deps += [ "$dart_src/runtime/bin:analyze_snapshot($host_toolchain)" ]
   }
 }
