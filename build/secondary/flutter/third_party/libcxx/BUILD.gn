@@ -85,8 +85,9 @@ source_set("libcxx") {
   # libcxx requires C++20
   configs -= [ "//build/config/compiler:cxx_version_default" ]
   configs += [ "//build/config/compiler:cxx_version_20" ]
+  cflags_cc = []
   if (is_mac || is_ios) {
-    cflags_cc = [
+    cflags_cc += [
       "-include",
       rebase_path(
           "//flutter/build/secondary/flutter/third_party/libcxx/config/darwin_cmath_compat.h",
