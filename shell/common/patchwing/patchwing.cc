@@ -84,15 +84,15 @@ FileCallbacks ShorebirdFileCallbacks() {
 bool ConfigureShorebird(const ShorebirdConfigArgs& args,
                         std::string& patch_path) {
   patch_path = args.release_app_library_path;
-  auto shorebird_updater_dir_name = "patchwing_updater";
+  auto patchwing_updater_dir_name = "patchwing_updater";
 
   auto code_cache_dir = fml::paths::JoinPaths(
-      {std::move(args.code_cache_path), shorebird_updater_dir_name});
+      {std::move(args.code_cache_path), patchwing_updater_dir_name});
   auto app_storage_dir = fml::paths::JoinPaths(
-      {std::move(args.app_storage_path), shorebird_updater_dir_name});
+      {std::move(args.app_storage_path), patchwing_updater_dir_name});
 
   fml::CreateDirectory(fml::paths::GetCachesDirectory(),
-                       {shorebird_updater_dir_name},
+                       {patchwing_updater_dir_name},
                        fml::FilePermission::kReadWrite);
 
   bool init_result;
@@ -173,17 +173,17 @@ void ConfigureShorebird(std::string code_cache_path,
   // lookups will fail.  Change your Scheme to Release to fix:
   // https://github.com/flutter/flutter/wiki/Debugging-the-engine#debugging-ios-builds-with-xcode
   FML_CHECK(DartSnapshot::VMSnapshotFromSettings(settings))
-      << "XCode Scheme must be set to Release to use Shorebird";
+      << "XCode Scheme must be set to Release to use Patchwing";
 
-  auto shorebird_updater_dir_name = "patchwing_updater";
+  auto patchwing_updater_dir_name = "patchwing_updater";
 
   auto code_cache_dir = fml::paths::JoinPaths(
-      {std::move(code_cache_path), shorebird_updater_dir_name});
+      {std::move(code_cache_path), patchwing_updater_dir_name});
   auto app_storage_dir = fml::paths::JoinPaths(
-      {std::move(app_storage_path), shorebird_updater_dir_name});
+      {std::move(app_storage_path), patchwing_updater_dir_name});
 
   fml::CreateDirectory(fml::paths::GetCachesDirectory(),
-                       {shorebird_updater_dir_name},
+                       {patchwing_updater_dir_name},
                        fml::FilePermission::kReadWrite);
 
   bool init_result;
